@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Events </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a; /* dark blue */
+      color: #f8fafc;
+    }
+
+    /* Login screen */
+    .login {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e293b, #020617);
+    }
+
+    .login-box {
+      background-color: #020617;
+      padding: 25px;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 8px;
+      background-color: #38bdf8;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Main site */
+    .main {
+      display: none;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      color: #020617;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      font-size: 14px;
+    }
+
+    .filters {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .filters button {
+      padding: 7px 12px;
+      margin: 4px;
+      border: none;
+      cursor: pointer;
+      background-color: #1e293b;
+      color: #f8fafc;
+      border-radius: 4px;
+    }
+
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: #020617;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 5px solid #38bdf8;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #22c55e;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div class="login" id="loginPage">
+    <div class="login-box">
+      <h2>Student Entry</h2>
+      <input type="text" id="name" placeholder="Enter your name">
+      <input type="text" id="roll" placeholder="Enter roll number">
+      <button onclick="enterSite()">Enter</button>
+    </div>
+  </div>
+
+  <!-- Main Website -->
+  <div class="main" id="mainSite">
+    <header>
+      <h1>Campus Events</h1>
+      <p id="welcomeText"></p>
+    </header>
+
+    <div class="filters">
+      <button>All</button>
+      <button>Technical</button>
+      <button>Workshops</button>
+      <button>Talks</button>
+    </div>
+
+    <section class="events">
+      <div class="card">
+        <h3>Web Development Workshop</h3>
+        <p>Date: 20 Jan 2026</p>
+        <p>Club: CSI</p>
+      </div>
+
+      <div class="card">
+        <h3>AI & ML Intro Session</h3>
+        <p>Date: 22 Jan 2026</p>
+        <p>Club: IEEE</p>
+      </div>
+
+      <div class="card">
+        <h3>Startup Basics Talk</h3>
+        <p>Date: 24 Jan 2026</p>
+        <p>Club: E-Cell</p>
+      </div>
+
+      <div class="card">
+        <h3>Cyber Security Awareness</h3>
+        <p>Date: 25 Jan 2026</p>
+        <p>Club: CSI</p>
+      </div>
+
+      <div class="card">
+        <h3>Competitive Programming Intro</h3>
+        <p>Date: 26 Jan 2026</p>
+        <p>Club: ACM</p>
+      </div>
+
+      <div class="card">
+        <h3>IoT & Smart Systems Talk</h3>
+        <p>Date: 28 Jan 2026</p>
+        <p>Club: IEEE</p>
+      </div>
+
+      <div class="card">
+        <h3>Startup Pitch Guidance</h3>
+        <p>Date: 30 Jan 2026</p>
+        <p>Club: E-Cell</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function enterSite() {
+      var name = document.getElementById("name").value;
+      var roll = document.getElementById("roll").value;
+
+      if (name === "" || roll === "") {
+        alert("Please enter name and roll number");
+        return;
+      }
+
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("mainSite").style.display = "block";
+      document.getElementById("welcomeText").innerText = "Welcome " + name + " (Roll No: " + roll + ")";
+    }
+  </script>
+
+</body>
+</html>
